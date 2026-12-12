@@ -1,0 +1,28 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ServiceDetail from "../../components/ServiceDetail.jsx";
+import CtaBanner from "../../components/CtaBanner.jsx";
+import { services } from "../../data/siteData.js";
+
+export async function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service }
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<Layout title={`Servicios de ${service.title} | Zypher Agency`} description={service.summary}>
+  <ServiceDetail client:load service={service} />
+  
+  <CtaBanner
+    client:visible
+    eyebrow="Iniciar un proyecto"
+    title="¿Tienes una propuesta? Hablemos."
+    description="La mayoría de los proyectos comienzan en un plazo de cuatro semanas. Incluso si estás en una etapa inicial, preferimos enterarnos ahora que más tarde."
+    primary={{ label: "Escríbenos", href: "/contact" }}
+    secondary={{ label: "Ver trabajos", href: "/portfolios" }}
+  />
+</Layout>

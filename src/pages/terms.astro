@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LegalPage from "../components/LegalPage.jsx";
+
+const termsData = {
+  title: "Términos de Servicio",
+  lastUpdated: "2026-05-09",
+  intro: "Bienvenido a Zypher. Estos términos regulan el uso de nuestro sitio web y la definición de proyectos creativos. Al visitar nuestro sitio, aceptas estos términos.",
+  sections: [
+    {
+      heading: "1. Aceptación de los Términos",
+      body: "Al acceder o utilizar zypher.agency, aceptas cumplir y estar sujeto a estos Términos de Servicio. Si no estás de acuerdo, por favor no utilices nuestro sitio."
+    },
+    {
+      heading: "2. Alcance de los Servicios",
+      body: "Zypher ofrece servicios de diseño digital, branding y desarrollo. Cualquier contratación de proyecto se rige por un Acuerdo Marco de Servicios (MSA) o una Declaración de Trabajo (SOW) independientes celebrados entre Zypher y el cliente."
+    },
+    {
+      heading: "3. Propiedad Intelectual",
+      body: "Todo el contenido de este sitio web, incluyendo textos, gráficos, logotipos, imágenes, código y diseño, es propiedad de Zypher Agency o de sus licenciantes y está protegido por las leyes de derechos de autor y propiedad intelectual. No puedes copiar, reproducir ni distribuir ninguna parte de este sitio sin nuestro consentimiento previo por escrito."
+    },
+    {
+      heading: "4. Propiedad Intelectual del Cliente",
+      body: "Los archivos multimedia de proyectos que se muestran en nuestros portafolios (trabajos de Dribbble, fotografía, logotipos) son propiedad de sus respectivos clientes o creadores y se muestran aquí como una muestra de nuestra capacidad de diseño."
+    },
+    {
+      heading: "5. Descargo de Responsabilidad de Garantías",
+      body: "Nuestro sitio web se proporciona 'tal cual' y 'según disponibilidad'. No realizamos declaraciones ni garantías de ningún tipo, explícitas o implícitas, sobre el funcionamiento o el contenido del sitio."
+    },
+    {
+      heading: "6. Limitación de Responsabilidad",
+      body: "En la medida máxima permitida por la ley, Zypher Agency no será responsable de ningún daño directo, indirecto, incidental o consecuente que surja del uso o la imposibilidad de uso de nuestro sitio."
+    },
+    {
+      heading: "7. Ley Aplicable",
+      body: "Estos Términos de Servicio se rigen e interpretan de acuerdo con las leyes de Columbia Británica, Canadá, sin tener en cuenta sus disposiciones sobre conflictos de leyes."
+    }
+  ]
+};
+---
+
+<Layout title="Términos de Servicio | Zypher Agency">
+  <LegalPage client:load {...termsData} />
+</Layout>

@@ -1,0 +1,136 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroTabs from "../components/HeroTabs.jsx";
+import StatsRow from "../components/StatsRow.jsx";
+import ServicesGrid from "../components/ServicesGrid.jsx";
+import ProcessSteps from "../components/ProcessSteps.jsx";
+import PortfolioCarousel from "../components/PortfolioCarousel.jsx";
+import Testimonials from "../components/Testimonials.jsx";
+import CtaBanner from "../components/CtaBanner.jsx";
+
+import { services, portfolios, testimonials } from "../data/siteData.js";
+
+const heroTabs = [
+  {
+    key: "backend",
+    label: "Backend",
+    title: "APIs robustas y arquitecturas escalables",
+    description: "Diseño y desarrollo de microservicios, APIs REST/GraphQL y bases de datos optimizadas con Node.js, Python, PHP y Java para dar soporte a sistemas empresariales de alta demanda.",
+    image: "/images/image.png"
+  },
+  {
+    key: "frontend",
+    label: "Frontend & Mobile",
+    title: "Interfaces modernas y aplicaciones híbridas",
+    description: "Creación de portales web interactivos y aplicaciones móviles híbridas (iOS/Android) con React, Next.js y React Native, empleando gestión de estado avanzada (Redux/Context).",
+    image: "/images/image-1.png"
+  },
+  {
+    key: "integraciones",
+    label: "IA & Integración",
+    title: "Agentes de IA y conectividad enterprise",
+    description: "Desarrollo de servidores MCP, arquitecturas RAG, automatización mediante Function Calling, pipelines SnapLogic y sincronización en tiempo real ERP-CRM en la nube (AWS).",
+    image: "/images/image-2.png"
+  }
+];
+
+const stats = [
+  { label: "Años de experiencia", value: "7+" },
+  { label: "Pipelines de integración", value: "50+" },
+  { label: "Carga web más rápida", value: "60%" },
+  { label: "Reducción tickets soporte", value: "40%" }
+];
+
+const processSteps = [
+  {
+    step: "Alineación y Arquitectura",
+    description: "Evaluación detallada de requerimientos, planeación de sprints bajo metodología ágil (Scrum) y diseño de la arquitectura de datos y API.",
+    duration: "Fase de Inicio",
+    stat: "Scrum",
+    statLabel: "flujos de trabajo gestionados ágilmente con ClickUp/Jira"
+  },
+  {
+    step: "Desarrollo y Calidad",
+    description: "Codificación full-stack con TypeScript, React/Node.js, optimización de consultas en base de datos e integración de conectores seguros.",
+    duration: "Fase de Ejecución",
+    stat: "Docker",
+    statLabel: "entornos contenerizados para un despliegue sin fricciones"
+  },
+  {
+    step: "Despliegue y Mentoría",
+    description: "Lanzamiento a entornos cloud (AWS), automatización de pipelines CI/CD y capacitación a usuarios finales y mentoría a desarrolladores junior.",
+    duration: "Fase de Soporte",
+    stat: "AWS",
+    statLabel: "disponibilidad garantizada y reducción de costos operativos"
+  }
+];
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ricardo-delfin-cruz/" },
+  { label: "GitHub", href: "https://github.com/NRGxRicky" }
+];
+---
+
+<Layout title="Ricardo Delfín — Líder Técnico & Senior Full Stack Developer">
+  <HeroTabs
+    client:load
+    eyebrow="Coordinador de TI | Líder Técnico | Senior Full Stack Developer"
+    trust="Más de 7 años liderando e integrando soluciones de software empresarial"
+    socials={socials}
+    tabs={heroTabs}
+  />
+
+  <StatsRow
+    client:visible
+    items={stats}
+  />
+
+  <ServicesGrid
+    client:visible
+    section={{
+      eyebrow: "Servicios",
+      title: "En qué me especializo",
+      description: "Soluciones de software de extremo a extremo: desde la base de datos hasta la interfaz del usuario e integraciones corporativas."
+    }}
+    items={services}
+  />
+
+  <ProcessSteps
+    client:visible
+    section={{
+      eyebrow: "Metodología",
+      title: "Mi flujo de trabajo",
+      description: "Planificación ágil, desarrollo de alta fidelidad con código limpio y despliegue automatizado."
+    }}
+    steps={processSteps}
+  />
+
+  <PortfolioCarousel
+    client:visible
+    section={{
+      eyebrow: "Featured work",
+      title: "Recent client work",
+      description: "A selection of digital projects — brand systems, marketing sites, and product apps."
+    }}
+    items={portfolios}
+  />
+
+  <Testimonials
+    client:visible
+    section={{
+      eyebrow: "Recomendaciones",
+      title: "Endosos profesionales",
+      description: "Testimonios de líderes de proyectos y colaboradores sobre el impacto de mi trabajo en el negocio y el equipo."
+    }}
+    items={testimonials}
+  />
+
+  <CtaBanner
+    client:visible
+    eyebrow="¿Hablamos de tu próximo paso?"
+    title="¿Tienes una propuesta o proyecto? Conectemos."
+    description="Estoy disponible para evaluar posiciones como Líder Técnico, Coordinador de TI o Desarrollador Full Stack Senior, así como consultorías empresariales."
+    primary={{ label: "Escríbeme", href: "/contact" }}
+    secondary={{ label: "Ver CV (PDF)", href: "/CV_Ricardo_Delfin_ES.pdf" }}
+  />
+</Layout>

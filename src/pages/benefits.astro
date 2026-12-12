@@ -1,0 +1,88 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.jsx";
+import BenefitsGrid from "../components/BenefitsGrid.jsx";
+import TestimonialFeature from "../components/TestimonialFeature.jsx";
+import ProcessSteps from "../components/ProcessSteps.jsx";
+import CtaBanner from "../components/CtaBanner.jsx";
+
+import { benefits } from "../data/siteData.js";
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ricardo-delfin-cruz/" },
+  { label: "GitHub", href: "https://github.com/NRGxRicky" }
+];
+
+const processSteps = [
+  {
+    step: "Alineación y Diseño",
+    description: "Análisis técnico de requerimientos de negocio, diseño de base de datos/APIs y planeación ágil antes de codificar.",
+    duration: "1–2 semanas"
+  },
+  {
+    step: "Desarrollo y Calidad",
+    description: "Desarrollo full-stack con código limpio, integración de APIs seguras, pruebas unitarias y contenerización Docker.",
+    duration: "4–8 semanas"
+  },
+  {
+    step: "Despliegue y Soporte",
+    description: "Lanzamiento automatizado en la nube (AWS), configuración de pipelines CI/CD y capacitación a los equipos.",
+    duration: "1 semana"
+  }
+];
+
+const testimonialFeature = {
+  quote: "Ricardo lideró la modernización de nuestra plataforma e integración con el ERP. Su capacidad técnica y liderazgo redujeron los errores operativos de manera inmediata.",
+  name: "Gerente de TI",
+  role: "Dirección de Infraestructura",
+  company: "Ripipsa",
+  avatar: "/emoji/Number=5.png"
+};
+---
+
+<Layout title="Por qué trabajar conmigo | Ricardo Delfín">
+  <Hero
+    client:load
+    eyebrow="Beneficios"
+    title="Valor agregado para tu organización"
+    description="Liderazgo técnico, arquitecturas robustas y flujos de datos automatizados que mejoran la eficiencia de tus procesos."
+    trust="Más de 7 años liderando e integrando soluciones empresariales"
+    background="/images/image-1.png"
+    thumbnail="/images/image-2.png"
+    socials={socials}
+  />
+
+  <BenefitsGrid
+    client:visible
+    section={{
+      eyebrow: "Ventajas",
+      title: "Soluciones enfocadas en resultados de negocio",
+      description: "Mi enfoque combina solidez técnica en el stack full-stack con capacidad de liderazgo de equipos y automatización de procesos."
+    }}
+    items={benefits}
+  />
+
+  <TestimonialFeature
+    client:visible
+    {...testimonialFeature}
+  />
+
+  <ProcessSteps
+    client:visible
+    section={{
+      eyebrow: "Cómo trabajo",
+      title: "Una estructura predictible",
+      description: "Fases claras, planeación ágil (Scrum) y entrega continua."
+    }}
+    steps={processSteps}
+  />
+
+  <CtaBanner
+    client:visible
+    eyebrow="¿Hablamos de tu próximo paso?"
+    title="¿Tienes una propuesta o proyecto? Conectemos."
+    description="Estoy disponible para evaluar posiciones como Líder Técnico, Coordinador de TI o Desarrollador Full Stack Senior, así como consultorías empresariales."
+    primary={{ label: "Escríbeme", href: "/contact" }}
+    secondary={{ label: "Ver CV (PDF)", href: "/CV_Ricardo_Delfin_ES.pdf" }}
+  />
+</Layout>

@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.jsx";
+import FaqList from "../components/FaqList.jsx";
+import CtaBanner from "../components/CtaBanner.jsx";
+
+import { faqs } from "../data/siteData.js";
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ricardo-delfin-cruz/" },
+  { label: "GitHub", href: "https://github.com/NRGxRicky" }
+];
+---
+
+<Layout title="Preguntas Frecuentes — Ricardo Delfín">
+  <Hero
+    client:load
+    eyebrow="FAQ"
+    title="Preguntas frecuentes"
+    description="Respuestas a las dudas más comunes sobre mi experiencia, metodologías de trabajo y disponibilidad para proyectos."
+    trust="Correo directo · delfinncruzricky@gmail.com"
+    background="/images/image-2.png"
+    thumbnail="/images/image-1.png"
+    socials={socials}
+  />
+
+  <FaqList
+    client:load
+    categories={faqs}
+  />
+
+  <CtaBanner
+    client:visible
+    eyebrow="¿Hablamos de tu próximo paso?"
+    title="¿Tienes una propuesta o proyecto? Conectemos."
+    description="Estoy disponible para evaluar posiciones como Líder Técnico, Coordinador de TI o Desarrollador Full Stack Senior, así como consultorías empresariales."
+    primary={{ label: "Escríbeme", href: "/contact" }}
+    secondary={{ label: "Ver CV (PDF)", href: "/CV_Ricardo_Delfin_ES.pdf" }}
+  />
+</Layout>

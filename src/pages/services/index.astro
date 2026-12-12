@@ -1,0 +1,100 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.jsx";
+import ServicesGrid from "../../components/ServicesGrid.jsx";
+import Pricing from "../../components/Pricing.jsx";
+import CtaBanner from "../../components/CtaBanner.jsx";
+
+import { services } from "../../data/siteData.js";
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ricardo-delfin-cruz/" },
+  { label: "GitHub", href: "https://github.com/NRGxRicky" }
+];
+
+const pricingTiers = [
+  {
+    name: "Sprint",
+    summary: "Un impulso enfocado de dos semanas: entregable único.",
+    price: "$15k",
+    period: "proyecto",
+    features: [
+      "1 disciplina",
+      "Plazo de 2 semanas",
+      "1 ronda de revisión",
+      "Liderado por seniors"
+    ],
+    cta: { label: "Iniciar un sprint", href: "/contact" }
+  },
+  {
+    name: "Proyecto",
+    summary: "Ciclo creativo completo: el formato de trabajo más común.",
+    price: "$45k",
+    period: "proyecto",
+    featured: true,
+    features: [
+      "Hasta 3 disciplinas",
+      "Plazo de 8 a 10 semanas",
+      "2 rondas de revisión",
+      "Entrega del sistema de diseño",
+      "Ventana de soporte de 30 días"
+    ],
+    cta: { label: "Hablar de un proyecto", href: "/contact" }
+  },
+  {
+    name: "Retainer",
+    summary: "Liderazgo creativo continuo para equipos internos.",
+    price: "$9k",
+    period: "mes",
+    features: [
+      "Dirección creativa integrada",
+      "Sesiones semanales de trabajo",
+      "Hoja de ruta trimestral",
+      "Todas las disciplinas a disposición"
+    ],
+    cta: { label: "Conversar sobre abono", href: "/contact" }
+  }
+];
+---
+
+<Layout title="Servicios digitales de extremo a extremo | Zypher Agency">
+  <Hero
+    client:load
+    eyebrow="Servicios"
+    title="Servicios digitales de extremo a extremo"
+    description="Desde el descubrimiento hasta el producto entregado: cada proyecto sigue la misma estructura: propuesta, diseño, desarrollo, lanzamiento."
+    trust="Tres disciplinas principales"
+    background="/images/image-2.png"
+    thumbnail="/images/image.png"
+    socials={socials}
+  />
+
+  <ServicesGrid
+    client:visible
+    section={{
+      eyebrow: "Disciplinas",
+      title: "Diseño y desarrollo creados como uno solo",
+      description: "Trabajamos como un equipo pequeño y senior. No contratamos intermediarios junior, por lo que siempre hablarás con las personas que realizan el trabajo."
+    }}
+    items={services}
+  />
+
+  <Pricing
+    client:visible
+    section={{
+      eyebrow: "Precios",
+      title: "Formatos de contratación simples y acotados",
+      description: "Tres formatos para cada propuesta. Disponemos de presupuestos personalizados para proyectos de gran envergadura."
+    }}
+    tiers={pricingTiers}
+  />
+
+  <CtaBanner
+    client:visible
+    eyebrow="Iniciar un proyecto"
+    title="¿Tienes una propuesta? Hablemos."
+    description="La mayoría de los proyectos comienzan en un plazo de cuatro semanas. Incluso si estás en una etapa inicial, preferimos enterarnos ahora que más tarde."
+    primary={{ label: "Escríbenos", href: "/contact" }}
+    secondary={{ label: "Ver trabajos", href: "/portfolios" }}
+  />
+</Layout>

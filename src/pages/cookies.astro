@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LegalPage from "../components/LegalPage.jsx";
+
+const cookiesData = {
+  title: "Política de Cookies",
+  lastUpdated: "2026-05-09",
+  intro: "Esta política explica cómo utilizamos las cookies y tecnologías de seguimiento similares en nuestro sitio web. Creemos en mantener el seguimiento al mínimo absoluto.",
+  sections: [
+    {
+      heading: "¿Qué son las cookies?",
+      body: "Las cookies son pequeños archivos de texto que se almacenan en tu navegador o dispositivo cuando visitas un sitio. Permiten que las páginas web recuerden configuraciones, estados de sesión y datos analíticos anónimos."
+    },
+    {
+      heading: "Cómo utilizamos las cookies",
+      body: "Utilizamos cookies para mejorar tu experiencia de navegación, recordar tus preferencias y comprender cómo interactúan los visitantes con nuestro sitio. Clasificamos las cookies en dos grupos:",
+      list: [
+        "Cookies esenciales: Necesarias para el funcionamiento de funciones básicas, como recordar tu preferencia de tema oscuro/claro.",
+        "Cookies analíticas: Utilizadas para recopilar estadísticas anónimas sobre cómo navegan los visitantes por el sitio (páginas visitadas, duración de la estancia, tipo de dispositivo) para que podamos perfeccionar nuestros diseños."
+      ]
+    },
+    {
+      heading: "Cookies de terceros",
+      body: "No utilizamos redes publicitarias ni scripts de seguimiento. Las únicas cookies de terceros que se instalan son para análisis básicos o enlaces de pago (como Stripe o Polar al comprar licencias)."
+    },
+    {
+      heading: "Administrar tus preferencias",
+      body: "Puedes configurar tu navegador para bloquear las cookies o para que te notifique cuando se configuren. Dado que no tenemos cuentas ni inicios de sesión en esta plantilla pública, bloquear las cookies solo provocará que el sitio se cargue en su tema predeterminado en las visitas de retorno."
+    }
+  ]
+};
+---
+
+<Layout title="Política de Cookies | Zypher Agency">
+  <LegalPage client:load {...cookiesData} />
+</Layout>

@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.jsx";
+import PortfolioCarousel from "../../components/PortfolioCarousel.jsx";
+import ClientMarquee from "../../components/ClientMarquee.jsx";
+import CtaBanner from "../../components/CtaBanner.jsx";
+
+import { portfolios } from "../../data/siteData.js";
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ricardo-delfin-cruz/" },
+  { label: "GitHub", href: "https://github.com/NRGxRicky" }
+];
+
+const marqueeClients = [
+  { name: "Astro", icon: "/icon-tech/astro.svg" },
+  { name: "React", icon: "/icon-tech/react.svg" },
+  { name: "Next.js", icon: "/icon-tech/nextjs.svg" },
+  { name: "Tailwind CSS", icon: "/icon-tech/tailwindcss.svg" },
+  { name: "GSAP", icon: "/icon-tech/gsap.svg" },
+  { name: "Figma", icon: "/icon-tech/figma.svg" },
+  { name: "Node.js", icon: "/icon-tech/nodejs.svg" },
+  { name: "GitHub", icon: "/icon-tech/github.svg" },
+  { name: "Vercel", icon: "/icon-tech/netlify.svg" }, // In source, Netlify icon is used for Vercel name, we keep it as scraped
+  { name: "Stripe", icon: "/icon-tech/stripe.svg" },
+  { name: "Notion", icon: "/icon-tech/notion.svg" },
+  { name: "Linear", icon: "/icon-tech/linear.svg" }
+];
+---
+
+<Layout title="Trabajos seleccionados, 2018 — presente | Zypher Agency">
+  <Hero
+    client:load
+    eyebrow="Portafolios"
+    title="Trabajos seleccionados, 2018 — presente"
+    description="Un conjunto curado de proyectos digitales que abarcan sitios de producto, aplicaciones web y sistemas de diseño."
+    trust="60 marcas · 14 ciudades"
+    background="/images/image.png"
+    thumbnail="/images/image-2.png"
+    socials={socials}
+  />
+
+  <PortfolioCarousel
+    client:visible
+    section={{
+      eyebrow: "Featured work",
+      title: "Recent client work",
+      description: "A selection of digital projects — brand systems, marketing sites, and product apps."
+    }}
+    items={portfolios}
+  />
+
+  <ClientMarquee
+    client:visible
+    section={{ title: "Tecnologías con las que trabajamos" }}
+    clients={marqueeClients}
+  />
+
+  <CtaBanner
+    client:visible
+    eyebrow="Iniciar un proyecto"
+    title="¿Tienes una propuesta? Hablemos."
+    description="La mayoría de los proyectos comienzan en un plazo de cuatro semanas. Incluso si estás en una etapa inicial, preferimos enterarnos ahora que más tarde."
+    primary={{ label: "Escríbenos", href: "/contact" }}
+    secondary={{ label: "Ver trabajos", href: "/portfolios" }}
+  />
+</Layout>

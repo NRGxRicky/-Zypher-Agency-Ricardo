@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NotFound from "../components/NotFound.jsx";
+
+const suggestions = [
+  {
+    label: "Servicios",
+    href: "/services",
+    description: "Qué ofrecemos"
+  },
+  {
+    label: "Portafolios",
+    href: "/portfolios",
+    description: "Trabajos seleccionados"
+  },
+  {
+    label: "FAQ",
+    href: "/faq",
+    description: "Respuestas rápidas"
+  }
+];
+---
+
+<Layout title="Página no encontrada | 404 | Zypher Agency">
+  <NotFound
+    client:load
+    code="404"
+    eyebrow="Página no encontrada"
+    title="No pudimos encontrar esa página."
+    description="Es posible que el enlace esté roto, la página se haya movido o nunca haya existido. Intenta con una de estas opciones."
+    primary={{ label: "Volver al inicio", href: "/" }}
+    secondary={{ label: "Contacto", href: "/contact" }}
+    suggestions={suggestions}
+  />
+</Layout>

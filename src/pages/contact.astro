@@ -1,0 +1,90 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.jsx";
+import ContactForm from "../components/ContactForm.jsx";
+import FaqList from "../components/FaqList.jsx";
+
+import { faqs } from "../data/siteData.js";
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ricardo-delfin-cruz/" },
+  { label: "GitHub", href: "https://github.com/NRGxRicky" }
+];
+
+const formConfig = {
+  fields: [
+    {
+      name: "name",
+      label: "Tu nombre",
+      type: "text",
+      placeholder: "Jane Doe",
+      required: true,
+      span: "half"
+    },
+    {
+      name: "email",
+      label: "Correo electrónico",
+      type: "email",
+      placeholder: "tu@empresa.com",
+      required: true,
+      span: "half"
+    },
+    {
+      name: "company",
+      label: "Empresa / Organización",
+      type: "text",
+      placeholder: "Acme Inc.",
+      required: false,
+      span: "half"
+    },
+    {
+      name: "interest",
+      label: "Tipo de Propuesta / Interés",
+      type: "select",
+      required: true,
+      span: "half",
+      options: [
+        "Liderazgo Técnico / Coordinación (Tiempo Completo)",
+        "Desarrollo Senior Full Stack (Tiempo Completo)",
+        "Consultoría de Integración o ERP/CRM (Por Proyecto)",
+        "Otro asunto / Consulta general"
+      ]
+    },
+    {
+      name: "message",
+      label: "Detalles de la propuesta",
+      type: "textarea",
+      placeholder: "Describe los objetivos del proyecto, el perfil de la vacante o cualquier detalle clave...",
+      required: true,
+      span: "full"
+    }
+  ]
+};
+---
+
+<Layout title="Contacto — Ricardo Delfín">
+  <Hero
+    client:load
+    eyebrow="Contacto"
+    title="Conectemos"
+    description="Cuéntame sobre tu propuesta, proyecto o vacante de TI. Analizaré los requerimientos y te responderé a la brevedad."
+    trust="Respuesta rápida · delfinncruzricky@gmail.com"
+    background="/images/image.png"
+    thumbnail="/images/image-1.png"
+    socials={socials}
+  />
+
+  <ContactForm
+    client:load
+    section={{
+      title: "Enviar mensaje",
+      description: "Responderé en el plazo de un día hábil. Si lo prefieres, puedes enviarme un correo directo."
+    }}
+    form={formConfig}
+  />
+
+  <FaqList
+    client:load
+    categories={faqs}
+  />
+</Layout>

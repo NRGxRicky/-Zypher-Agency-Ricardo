@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LegalPage from "../components/LegalPage.jsx";
+
+const privacyData = {
+  title: "Política de Privacidad",
+  lastUpdated: "2026-05-09",
+  intro: "Tu privacidad es importante. Esta política explica qué datos recopilamos cuando visitas zypher.agency o nos contratas para un proyecto, por qué los recopilamos y cómo los mantenemos seguros.",
+  sections: [
+    {
+      heading: "Quiénes somos",
+      body: "Zypher es una agencia de diseño y desarrollo digital con sede en Vancouver, BC. Las referencias a \"nosotros\", \"nos\" y \"nuestro\" se refieren a Zypher Agency."
+    },
+    {
+      heading: "Qué recopilamos",
+      body: "Recopilamos únicamente lo que necesitamos para dirigir el estudio y responder a tus propuestas de proyectos:",
+      list: [
+        "Datos de contacto que envías a través de formularios (nombre, correo electrónico, empresa, mensaje)",
+        "Información del proyecto compartida durante la definición del alcance y el desarrollo",
+        "Analíticas anónimas (páginas vistas, país, tipo de dispositivo) para mejorar el sitio web",
+        "Cookies configuradas por nosotros o nuestros socios (ver Política de Cookies)"
+      ]
+    },
+    {
+      heading: "Cómo la usamos",
+      body: "Utilizamos tu información para responder a tus consultas, cumplir con los contratos, enviar actualizaciones de proyectos y mantener segura nuestra infraestructura. No vendemos ni alquilamos datos personales a terceros."
+    },
+    {
+      heading: "Dónde reside",
+      body: "Tu información se almacena en servicios de nuestra confianza: nuestras herramientas de proyectos, proveedor de correo electrónico y proveedor de analíticas. Todo el tránsito está cifrado (TLS 1.2+) y el acceso está restringido al equipo de trabajo."
+    },
+    {
+      heading: "Tus derechos",
+      body: "Puedes solicitarnos acceder, corregir o eliminar los datos que conservamos sobre ti en cualquier momento. Envía un correo a hello@zypher.agency y te responderemos en un plazo de 30 días."
+    },
+    {
+      heading: "Cambios",
+      body: "Actualizamos esta política a medida que evolucionamos. La fecha en la parte superior refleja la revisión más reciente."
+    },
+    {
+      heading: "Contacto",
+      body: "Si tienes alguna pregunta sobre esta política o tus datos, escríbenos a hello@zypher.agency."
+    }
+  ]
+};
+---
+
+<Layout title="Política de Privacidad | Zypher Agency">
+  <LegalPage client:load {...privacyData} />
+</Layout>
